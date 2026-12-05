@@ -101,7 +101,6 @@ const GROUPS: Group[] = [
     name: "Potenziale umano e gruppi totalitari",
     items: [
       { title: "Mesmer, New Thought, PNL e gruppi del potenziale umano", page: "mesmer.htm" },
-      { title: "PNL", page: "pnl.htm" },
       { title: "Il linguaggio nei gruppi totalitari", page: "lingtot.htm" },
       { title: "La dissonanza cognitiva", page: "dissonanza.htm" },
       { title: "Le dinamiche nei gruppi totalitari", page: "dinamiche.htm" },
