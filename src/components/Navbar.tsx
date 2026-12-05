@@ -1,11 +1,25 @@
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { useNavigate, useLocation } from "react-router-dom";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("hero");
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  // Arrivando da un'altra pagina con /#sezione: scrolla alla sezione
+  useEffect(() => {
+    if (location.pathname === "/fabio-marchi") setActiveSection("fabio-marchi");
+    if (location.pathname !== "/" || !location.hash) return;
+    const id = location.hash.slice(1);
+    const t = setTimeout(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    }, 300);
+    return () => clearTimeout(t);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -35,20 +49,30 @@ const Navbar = () => {
   }, []);
 
   const scrollToSection = (id: string) => {
+    setIsOpen(false);
+    const route = navItems.find((i) => i.id === id)?.to;
+    if (route) {
+      navigate(route);
+      window.scrollTo({ top: 0 });
+      return;
+    }
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: "smooth" });
-      setIsOpen(false);
+    } else {
+      // Siamo su un'altra pagina (blog, corsi, Fabio Marchi...): torna in home sulla sezione
+      navigate(`/#${id}`);
     }
   };
 
-  const navItems = [
+  const navItems: { label: string; id: string; to?: string }[] = [
     { label: "Chi Sono", id: "chi-sono" },
     { label: "Servizi", id: "servizi" },
     { label: "Blog", id: "blog" },
     { label: "Galleria", id: "galleria" },
     { label: "Libro", id: "libro" },
     { label: "Contatti", id: "contatti" },
+    { label: "In memoria", id: "fabio-marchi", to: "/fabio-marchi" },
   ];
 
   return (
