@@ -163,6 +163,11 @@ const Footer = () => {
                   ANTONIO DANZI
                 </a>
               </div>
+              <div className="text-muted-foreground">
+                <a href="/fabio-marchi" className="hover:text-primary hover:underline transition-colors">
+                  In memoria di Fabio Marchi
+                </a>
+              </div>
             </div>
             
             {/* Visit Counter with Counting Animation */}

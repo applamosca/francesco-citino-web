@@ -19,6 +19,7 @@ import AuthPage from "./pages/AuthPage";
 import NotFound from "./pages/NotFound";
 import ThankYou from "./pages/ThankYou";
 import BlogPost from "./pages/BlogPost";
+import FabioMarchi from "./pages/FabioMarchi";
 
 // Booking App Pages
 import BookingHome from "./pages/booking/BookingHome";
@@ -52,6 +53,7 @@ const App = () => (
           <Route path="/auth" element={<AuthPage />} />
           <Route path="/grazie" element={<ThankYou />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/fabio-marchi" element={<FabioMarchi />} />
 
           {/* Booking App */}
           <Route path="/booking" element={<BookingHome />} />
