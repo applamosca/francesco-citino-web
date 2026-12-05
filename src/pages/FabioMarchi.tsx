@@ -148,21 +148,18 @@ const FabioMarchi = () => (
             Fabio Marchi
           </h1>
 
-          {/* === TESTO DA FAR APPROVARE / RISCRIVERE A CITINO === */}
+          {/* Dedica di Francesco Citino */}
           <div className="prose prose-lg max-w-none text-foreground mb-10">
-            <p>
-              Fabio è stato un collega e un amico. Il suo lavoro sull'ipnosi ericksoniana,
-              sulla comunicazione e sulle dinamiche dei gruppi è stato unico, e ha
-              influenzato molto le mie ricerche.
-            </p>
-            <p>
-              Ho voluto dedicargli questa pagina perché i suoi scritti non vadano persi.
-              Qui sotto trovi l'indice dei suoi articoli: tutti i testi sono di Fabio
-              Marchi e restano consultabili nella loro versione originale.
+            <p className="italic">
+              A Fabio Marchi, ipnologo e ricercatore indipendente. Un amico con cui ho
+              condiviso la passione per lo studio della mente e dei suoi misteri.
             </p>
             <p className="text-muted-foreground">— Francesco Citino</p>
           </div>
-          {/* === FINE TESTO === */}
+          <p className="text-muted-foreground mb-6">
+            Qui sotto l'indice dei suoi scritti. Tutti i testi sono di Fabio Marchi e restano
+            consultabili nella versione originale.
+          </p>
 
           <h2 className="text-xl font-semibold text-foreground mb-6">Gli scritti di Fabio</h2>
 
